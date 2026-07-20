@@ -19,7 +19,7 @@ export interface Env {
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		const bot = new Bot(env.BOT_TOKEN, { botInfo: env.BOT_INFO });
+		const bot = new Bot(env.BOT_TOKEN, { botInfo: JSON.parse(env.BOT_INFO) });
 		bot.command("start", async (ctx: Context) => {
 			await ctx.reply("Hello!")
 		})
