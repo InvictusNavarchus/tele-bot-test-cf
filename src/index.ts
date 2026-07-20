@@ -10,9 +10,19 @@
  *
  * Learn more at https://developers.cloudflare.com/workers/
  */
+import { Bot, Context, webhookCallback } from "grammy"
+
+export interface Env {
+	BOT_TOKEN: string;
+	BOT_INFO: string;
+}
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
+		const bot = new Bot(env.BOT_TOKEN, { botInfo: env.BOT_INFO });
+		bot.command("start", async (ctx: Context) => {
+			await ctx.reply("Hello!")
+		})
+		return webhookCallback(bot, "cloudflare-mod")(request);
 	},
 } satisfies ExportedHandler<Env>;

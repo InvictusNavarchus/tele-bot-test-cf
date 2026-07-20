@@ -13,7 +13,7 @@
 	"upload_source_maps": true,
 	"compatibility_flags": [
 		"nodejs_compat"
-	]
+	],
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
@@ -31,7 +31,18 @@
 	 * Note: Use secrets to store sensitive data.
 	 * https://developers.cloudflare.com/workers/configuration/secrets/
 	 */
-	// "vars": {  "MY_VARIABLE": "production_value" }
+	"vars": {
+		"BOT_INFO": {
+			"id": 1234567890,
+			"is_bot": true,
+			"first_name": "mybot",
+			"username": "MyBot",
+			"can_join_groups": true,
+			"can_read_all_group_messages": false,
+			"supports_inline_queries": true,
+			"can_connect_to_business": false
+		}
+	},
 	/**
 	 * Static Assets
 	 * https://developers.cloudflare.com/workers/static-assets/binding/
